@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-accent="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pulse Hub" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%23090b10'/><path d='M44 96h22l14-34 20 56 14-22h22' fill='none' stroke='%234f8cff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Rudel – Notizen, Checklisten & Vokabelbuch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="brand-area">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="page-title">Übersicht</h1>
+          <p id="today-date" class="subtitle"></p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="badge-pill" id="live-clock">--:--</div>
+        <button class="icon-btn" id="open-search-btn" aria-label="Globale Suche" title="Suche (/)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="open-settings-btn" aria-label="Einstellungen" title="Einstellungen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="swipe-area">
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="glass-card welcome-banner">
+          <div>
+            <span class="eyebrow">Willkommen zurück</span>
+            <h2 id="greeting-name">User</h2>
+          </div>
+          <div class="welcome-badges">
+            <span class="pill-soft" id="streak-badge">0 Tage</span>
+            <span class="pill-soft subtle" id="shared-badge">0 geteilt</span>
+          </div>
+        </div>
+
+        <div class="quick-actions-row">
+          <button class="quick-btn" data-go="notes" data-focus="note-title">
+            <span class="q-icon">✎</span>
+            <span>Neue Notiz</span>
+          </button>
+          <button class="quick-btn" data-go="tasks" data-focus="task-input">
+            <span class="q-icon">✓</span>
+            <span>Checkliste</span>
+          </button>
+          <button class="quick-btn" data-go="vocab" data-focus="vocab-word">
+            <span class="q-icon">Aa</span>
+            <span>Vokabel</span>
+          </button>
+          <button class="quick-btn accent" id="dash-start-quiz-btn">
+            <span class="q-icon">▶</span>
+            <span>Quiz starten</span>
+          </button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="glass-card stat-card" data-go="tasks">
+            <span class="stat-label">Offene Punkte</span>
+            <strong class="stat-value" id="stat-tasks">0</strong>
+            <div class="mini-progress"><div id="stat-tasks-bar" class="mini-progress-fill"></div></div>
+          </div>
+          <div class="glass-card stat-card" data-go="notes">
+            <span class="stat-label">Notizen</span>
+            <strong class="stat-value" id="stat-notes">0</strong>
+            <span class="stat-hint" id="stat-notes-pinned">0 angepinnt</span>
+          </div>
+          <div class="glass-card stat-card" data-go="vocab">
+            <span class="stat-label">Vokabeln fällig</span>
+            <strong class="stat-value" id="stat-vocab-due">0</strong>
+            <div class="mini-progress"><div id="stat-vocab-bar" class="mini-progress-fill success"></div></div>
+          </div>
+          <div class="glass-card stat-card accent-card" data-go="vocab">
+            <span class="stat-label">Lernquote</span>
+            <strong class="stat-value" id="stat-vocab-pct">0%</strong>
+            <span class="stat-hint" id="stat-vocab-total">0 Einträge</span>
+          </div>
+        </div>
+
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Nächste Checklisten-Punkte</h2>
+            <button class="ghost-btn" data-go="tasks">Alle →</button>
+          </div>
+          <ul id="dash-tasks-list" class="clean-list"></ul>
+        </div>
+
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Tagesplan</h2>
+            <button class="ghost-btn" data-go="planner">Öffnen →</button>
+          </div>
+          <ul id="dash-plan-list" class="clean-list"></ul>
+        </div>
+      </section>
+
+      <!-- NOTES (PRO) -->
+      <section id="view-notes" class="view">
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Neue Notiz</h2>
+            <span class="muted-small">Unterstützt **fett**, *kursiv*, `code` &amp; - Listen</span>
+          </div>
+          <form id="note-form" class="stack-form">
+            <div class="two-col">
+              <input id="note-title" type="text" placeholder="Titel der Notiz..." autocomplete="off" required />
+              <input id="note-tag" type="text" placeholder="Ordner / Tag (z. B. Arbeit, BWL)" autocomplete="off" />
+            </div>
+            <div class="md-toolbar" aria-label="Formatierung">
+              <button type="button" class="md-btn" data-md="bold" title="Fett"><strong>B</strong></button>
+              <button type="button" class="md-btn" data-md="italic" title="Kursiv"><em>I</em></button>
+              <button type="button" class="md-btn" data-md="list" title="Liste">• Liste</button>
+              <button type="button" class="md-btn" data-md="code" title="Code">&lt;/&gt;</button>
+            </div>
+            <textarea id="note-body" rows="4" placeholder="Gedanken, Zusammenfassungen oder Infos festhalten..." required></textarea>
+            <div class="color-picker-row">
+              <span class="muted-small">Farbe:</span>
+              <button type="button" class="note-color-dot active" data-ncolor="default" aria-label="Standard"></button>
+              <button type="button" class="note-color-dot" data-ncolor="blue" aria-label="Blau"></button>
+              <button type="button" class="note-color-dot" data-ncolor="emerald" aria-label="Grün"></button>
+              <button type="button" class="note-color-dot" data-ncolor="amber" aria-label="Gelb"></button>
+              <button type="button" class="note-color-dot" data-ncolor="rose" aria-label="Rosa"></button>
+            </div>
+            <button type="submit" class="primary-btn full-width">Notiz speichern</button>
+          </form>
+        </div>
+
+        <div class="toolbar-stack">
+          <input id="note-search" type="search" placeholder="Notizen, Tags oder Text durchsuchen..." />
+          <div id="note-tag-filters" class="filter-bar compact-bar"></div>
+        </div>
+
+        <div id="notes-grid" class="notes-grid"></div>
+      </section>
+
+      <!-- CHECKLISTS / TASKS (PRO) -->
+      <section id="view-tasks" class="view">
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Checklisten</h2>
+            <div class="head-actions">
+              <button class="chip" id="new-list-btn" type="button">+ Liste</button>
+              <button class="chip" id="clear-done-tasks-btn" type="button">Erledigte weg</button>
+            </div>
+          </div>
+
+          <div id="checklist-tabs" class="filter-bar compact-bar"></div>
+
+          <div class="list-progress-wrap">
+            <div class="list-progress-head">
+              <span id="active-list-name" class="muted-small">Alle Aufgaben</span>
+              <span id="active-list-pct" class="muted-small">0% erledigt</span>
+            </div>
+            <div class="mini-progress lg"><div id="active-list-bar" class="mini-progress-fill"></div></div>
+          </div>
+
+          <form id="task-form" class="stack-form" style="margin-top: 14px;">
+            <input id="task-input" type="text" placeholder="Neuen Checklisten-Punkt hinzufügen..." autocomplete="off" required />
+            <div class="task-meta-form">
+              <select id="task-priority" aria-label="Priorität">
+                <option value="low">Priorität: Niedrig</option>
+                <option value="medium" selected>Priorität: Mittel</option>
+                <option value="high">Priorität: Hoch</option>
+              </select>
+              <input id="task-due" type="date" aria-label="Fälligkeitsdatum" />
+              <button type="submit" class="primary-btn">Hinzufügen</button>
+            </div>
+          </form>
+
+          <div class="filter-bar">
+            <button class="chip active" data-filter="all">Alle</button>
+            <button class="chip" data-filter="open">Offen</button>
+            <button class="chip" data-filter="done">Erledigt</button>
+            <button class="chip" data-filter="high">Wichtig</button>
+            <button class="chip" data-filter="today">Heute</button>
+            <button class="chip" data-filter="shared">Geteilt</button>
+          </div>
+          <ul id="task-list" class="clean-list"></ul>
+        </div>
+      </section>
+
+      <!-- VOCABULARY BOOK (PRO) -->
+      <section id="view-vocab" class="view">
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Vokabelbuch</h2>
+            <div class="head-actions">
+              <button class="chip" id="open-vocab-import-btn" type="button">Import</button>
+              <button class="chip" id="export-vocab-csv-btn" type="button">CSV</button>
+              <button class="chip active-accent" id="open-quiz-modal-btn" type="button">▶ Quiz</button>
+            </div>
+          </div>
+
+          <form id="vocab-form" class="stack-form">
+            <div class="two-col">
+              <input id="vocab-word" type="text" placeholder="Vokabel / Begriff..." autocomplete="off" required />
+              <input id="vocab-translation" type="text" placeholder="Übersetzung..." autocomplete="off" required />
+            </div>
+            <div class="two-col">
+              <input id="vocab-category" type="text" placeholder="Sprache / Fach (z. B. Englisch)" autocomplete="off" />
+              <input id="vocab-meaning" type="text" placeholder="Bedeutung oder Beispielsatz..." autocomplete="off" />
+            </div>
+            <button type="submit" class="primary-btn full-width">Vokabel speichern</button>
+          </form>
+        </div>
+
+        <div class="vocab-toolbar">
+          <div class="search-row">
+            <input id="vocab-search" type="search" placeholder="Vokabeln durchsuchen..." />
+            <button class="chip" id="quiz-mode-btn" type="button">Verdecken: Aus</button>
+          </div>
+          <div class="filter-bar compact-bar">
+            <button class="chip active" data-vfilter="all">Alle</button>
+            <button class="chip" data-vfilter="due">Heute fällig</button>
+            <button class="chip" data-vfilter="learned">Gelernt</button>
+            <button class="chip" data-vfilter="shared">Geteilt</button>
+          </div>
+        </div>
+
+        <div id="vocab-grid" class="vocab-grid"></div>
+      </section>
+
+      <!-- FRIENDS -->
+      <section id="view-friends" class="view">
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Dein Nutzer-Profil</h2>
+            <span class="friend-id-pill" id="my-friend-code">PH-0000</span>
+          </div>
+          <p class="muted-small" style="margin-bottom:10px;">Teile diesen Code mit Freunden, damit sie dich hinzufügen und gemeinsam an Notizen arbeiten können.</p>
+          <button type="button" class="secondary-btn full-width" id="copy-my-code-btn">Meinen Freundes-Code kopieren</button>
+        </div>
+
+        <div class="glass-card section-card">
+          <h2 class="section-title">Freunde hinzufügen</h2>
+          <form id="friend-form" class="stack-form">
+            <div class="two-col">
+              <input id="friend-name" type="text" placeholder="Name..." autocomplete="off" required />
+              <input id="friend-handle" type="text" placeholder="@Handle oder Code (z. B. PH-4821)" autocomplete="off" />
+            </div>
+            <button type="submit" class="primary-btn full-width">Freund hinzufügen</button>
+          </form>
+        </div>
+
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Freundesliste</h2>
+            <span class="muted-small" id="friend-count">0 Freunde</span>
+          </div>
+          <ul id="friends-list" class="clean-list"></ul>
+        </div>
+
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Geteilte Inhalte</h2>
+            <span class="muted-small">Checklisten, Notizen &amp; Vokabeln</span>
+          </div>
+          <ul id="shared-overview-list" class="clean-list"></ul>
+        </div>
+      </section>
+
+
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Rudel-Aktivität</h2>
+            <span class="muted-small" id="activity-count">0 Events</span>
+          </div>
+          <ul id="friends-activity-list" class="clean-list"></ul>
+        </div>
+
+        <div class="glass-card section-card">
+          <div class="card-head">
+            <h2>Paket-Teilen (JSON / Link)</h2>
+            <button type="button" class="chip" id="copy-rudel-bundle-btn">Rudel-Paket kopieren</button>
+          </div>
+          <p class="muted-small">Exportiert deine Freunde, geteilten Notizen, Checklisten-Punkte und Vokabeln als kompakten Share-Link für dein Rudel.</p>
+        </div>
+
+      <!-- PLANNER -->
+      <section id="view-planner" class="view">
+        <div class="glass-card section-card">
+          <form id="plan-form" class="stack-form">
+            <div class="plan-meta-form">
+              <input id="plan-time" type="time" required />
+              <input id="plan-duration" type="number" min="5" max="720" step="5" value="60" placeholder="Min." aria-label="Dauer in Minuten" />
+              <input id="plan-title" type="text" placeholder="Termin oder Block..." autocomplete="off" required />
+            </div>
+            <button type="submit" class="primary-btn full-width">Zum Plan hinzufügen</button>
+          </form>
+          <ul id="plan-list" class="clean-list timeline-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Rudel Workspace</span>
+      <span>powered by Nicoals</span>
+    </footer>
+
+    <!-- BOTTOM DOCK NAVIGATION -->
+    <nav class="dock-nav" aria-label="Hauptnavigation">
+      <button class="dock-btn active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Start</span>
+      </button>
+      <button class="dock-btn" data-tab="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Notizen</span>
+      </button>
+      <button class="dock-btn" data-tab="tasks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Checkliste</span>
+      </button>
+      <button class="dock-btn" data-tab="vocab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Vokabeln</span>
+      </button>
+      <button class="dock-btn" data-tab="friends">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Freunde</span>
+      </button>
+      <button class="dock-btn" data-tab="planner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Planer</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- VOCABULARY QUIZ MODAL -->
+  <div id="quiz-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="quiz-modal-title">Vokabel-Quiz</h2>
+        <button class="delete-btn" id="close-quiz-btn" aria-label="Schließen">×</button>
+      </div>
+      <div class="quiz-progress-row">
+        <span id="quiz-counter" class="muted-small">1 / 5</span>
+        <span id="quiz-score" class="pill-soft">0 richtig</span>
+      </div>
+      <div class="quiz-card">
+        <span class="eyebrow" id="quiz-category">Allgemein</span>
+        <div class="quiz-word-row">
+          <strong id="quiz-word">word</strong>
+          <button type="button" class="action-icon-btn" id="quiz-tts-btn" title="Vorlesen">🔊</button>
+        </div>
+        <p id="quiz-meaning-hint" class="muted-small"></p>
+      </div>
+      <form id="quiz-answer-form" class="stack-form">
+        <input id="quiz-input" type="text" placeholder="Übersetzung eintippen..." autocomplete="off" />
+        <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+        <button type="submit" class="primary-btn full-width" id="quiz-submit-btn">Prüfen</button>
+      </form>
+      <div class="quiz-footer-row">
+        <button type="button" class="secondary-btn" id="quiz-reveal-btn">Lösung zeigen</button>
+        <button type="button" class="secondary-btn hidden" id="quiz-next-btn">Nächste →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW CHECKLIST MODAL -->
+  <div id="new-list-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="new-list-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="new-list-title">Neue Checkliste</h2>
+        <button class="delete-btn" id="close-new-list-btn" aria-label="Schließen">×</button>
+      </div>
+      <form id="new-list-form" class="stack-form">
+        <input id="new-list-name" type="text" placeholder="z. B. Einkaufen, Prüfung, Reise..." required />
+        <button type="submit" class="primary-btn full-width">Liste erstellen</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div id="search-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="search-modal-title">Globale Suche</h2>
+        <button class="delete-btn" id="close-search-btn" aria-label="Schließen">×</button>
+      </div>
+      <input id="global-search-input" type="search" placeholder="Notizen, Checklisten, Vokabeln oder Freunde..." autocomplete="off" />
+      <ul id="global-search-results" class="clean-list search-results-list"></ul>
+    </div>
+  </div>
+
+  <!-- INCOMING SHARE PREVIEW MODAL -->
+  <div id="incoming-share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="incoming-share-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="incoming-share-title">Geteilter Inhalt</h2>
+        <button class="delete-btn" id="close-incoming-share-btn" aria-label="Schließen">×</button>
+      </div>
+      <p class="muted-small" id="incoming-share-preview"></p>
+      <div class="setting-actions">
+        <button class="primary-btn full-width" id="accept-incoming-share-btn" type="button">Übernehmen</button>
+        <button class="secondary-btn full-width" id="decline-incoming-share-btn" type="button">Verwerfen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div id="share-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="share-modal-title">Teilen</h2>
+        <button class="delete-btn" id="close-share-btn" aria-label="Schließen">×</button>
+      </div>
+      <p class="muted-small" id="share-item-preview"></p>
+      <div id="share-friends-checkboxes" class="share-list"></div>
+      <button class="primary-btn full-width" id="save-share-btn">Freundes-Auswahl speichern</button>
+      <button class="secondary-btn full-width" id="copy-share-link-btn" type="button">Share-Link kopieren (ohne Server)</button>
+    </div>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="edit-modal-title">Bearbeiten</h2>
+        <button class="delete-btn" id="close-edit-btn" aria-label="Schließen">×</button>
+      </div>
+      <form id="edit-form" class="stack-form">
+        <div id="edit-fields" class="stack-form"></div>
+        <button type="submit" class="primary-btn full-width">Änderungen speichern</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VOCAB BULK IMPORT MODAL -->
+  <div id="import-vocab-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="import-vocab-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="import-vocab-title">Vokabeln importieren</h2>
+        <button class="delete-btn" id="close-vocab-import-btn" aria-label="Schließen">×</button>
+      </div>
+      <p class="muted-small">Eine Vokabel pro Zeile (trennt per <code>;</code>, Tab oder <code> - </code>):<br><code>Wort; Übersetzung; Bedeutung (optional)</code></p>
+      <textarea id="vocab-import-text" rows="5" placeholder="e-mail; E-Mail; Elektronische Nachricht&#10;well-known; bekannt; Von vielen gekannt"></textarea>
+      <div id="vocab-import-preview" class="muted-small"></div>
+      <button class="primary-btn full-width" id="run-vocab-import-btn">Jetzt importieren</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="settings-modal-title">Einstellungen</h2>
+        <button class="delete-btn" id="close-settings-btn" aria-label="Schließen">×</button>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label" for="setting-username">Dein Anzeigename</label>
+        <input id="setting-username" type="text" placeholder="Dein Name..." />
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Design-Modus</span>
+        <div class="segmented">
+          <button type="button" class="seg-btn active" data-theme-choice="dark">Dark Mode</button>
+          <button type="button" class="seg-btn" data-theme-choice="light">Light Mode</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <span class="setting-label">Akzentfarbe</span>
+        <div class="swatch-row">
+          <button type="button" class="swatch active" data-accent-choice="blue" style="--sw:#4f8cff" aria-label="Blau"></button>
+          <button type="button" class="swatch" data-accent-choice="violet" style="--sw:#8b5cf6" aria-label="Violett"></button>
+          <button type="button" class="swatch" data-accent-choice="emerald" style="--sw:#10b981" aria-label="Smaragd"></button>
+          <button type="button" class="swatch" data-accent-choice="amber" style="--sw:#f59e0b" aria-label="Amber"></button>
+          <button type="button" class="swatch" data-accent-choice="rose" style="--sw:#f43f5e" aria-label="Rose"></button>
+        </div>
+      </div>
+
+      <div class="setting-group row-between">
+        <span class="setting-label">Kompakte Ansicht</span>
+        <input type="checkbox" id="setting-compact" class="toggle-switch" />
+      </div>
+
+      <div class="setting-actions">
+        <button type="button" class="secondary-btn" id="export-data-btn">Backup exportieren (JSON)</button>
+        <label class="secondary-btn file-btn">
+          Backup importieren (JSON)
+          <input type="file" id="import-data-input" accept="application/json" hidden />
+        </label>
+        <button type="button" class="danger-btn" id="reset-data-btn">Alle Daten zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- COLLABORATIVE NOTE MODAL -->
+  <div id="collab-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="collab-modal-title">
+    <div class="glass-card modal-box">
+      <div class="card-head">
+        <h2 id="collab-modal-title">Gemeinsam bearbeiten</h2>
+        <button class="delete-btn" id="close-collab-btn" aria-label="Schließen">×</button>
+      </div>
+      <div class="collab-bar">
+        <div>
+          <strong id="collab-note-title">Notiz</strong>
+          <div class="muted-small" id="collab-participants">Nur du</div>
+        </div>
+        <button class="chip active-accent" id="collab-share-link-btn" type="button">Link teilen</button>
+      </div>
+      <div class="setting-group">
+        <label class="setting-label" for="collab-editor-body">Gemeinsamer Notiz-Inhalt</label>
+        <textarea id="collab-editor-body" rows="6" placeholder="Text gemeinsam bearbeiten..."></textarea>
+      </div>
+      <div class="setting-group">
+        <span class="setting-label">Änderungs-Verlauf &amp; Kommentare</span>
+        <div id="collab-activity-list" class="friend-activity-list"></div>
+      </div>
+      <form id="collab-comment-form" class="search-row">
+        <input id="collab-comment-input" type="text" placeholder="Kommentar oder Hinweis schreiben..." autocomplete="off" />
+        <button type="submit" class="primary-btn">Senden</button>
+      </form>
+      <button type="button" class="primary-btn full-width" id="collab-save-btn">Änderungen speichern</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status">
+    <span id="toast-msg"></span>
+    <button id="toast-action" class="toast-btn hidden" type="button">Rückgängig</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
